@@ -164,5 +164,11 @@ namespace SigniFlow.Connect.Model
         /// </summary>
         [EnumMember(Value = "23")]
         DateOpt,
+
+        /// <summary>
+        /// Enum DateOpt for value: 23
+        /// </summary>
+        [EnumMember(Value = "24")]
+        CheckBoxGroup,
     }
 }
