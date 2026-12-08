@@ -1,0 +1,62 @@
+{{>partial_header}}
+
+{{#models}}
+{{#model}}
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.IO;
+{{#vendorExtensions.x-com-visible}}
+using System.Runtime.InteropServices;
+{{/vendorExtensions.x-com-visible}}
+using System.Runtime.Serialization;
+using System.Text;
+using System.Text.RegularExpressions;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
+{{#discriminator}}
+using JsonSubTypes;
+{{/discriminator}}
+{{/model}}
+{{/models}}
+{{#validatable}}
+using System.ComponentModel.DataAnnotations;
+{{/validatable}}
+using OpenAPIDateConverter = {{packageName}}.Client.OpenAPIDateConverter;
+{{#useCompareNetObjects}}
+using OpenAPIClientUtils = {{packageName}}.Client.ClientUtils;
+{{/useCompareNetObjects}}
+{{#models}}
+{{#model}}
+{{#oneOf}}
+{{#-first}}
+using System.Reflection;
+{{/-first}}
+{{/oneOf}}
+{{#anyOf}}
+{{#-first}}
+using System.Reflection;
+{{/-first}}
+{{/anyOf}}
+
+namespace {{packageName}}.{{modelPackage}}
+{
+{{#vendorExtensions.x-pdf-partial-class}}
+    // Additive generated extension; the existing model constructors and wire types stay intact.
+    public partial class {{vendorExtensions.x-pdf-partial-class}}
+    {
+{{#vars}}
+        [DataMember(Name = "{{baseName}}", EmitDefaultValue = false)]
+        public {{{dataType}}} {{name}} { get; set; }
+{{/vars}}
+    }
+{{/vendorExtensions.x-pdf-partial-class}}
+{{^vendorExtensions.x-pdf-partial-class}}
+{{#isEnum}}{{>modelEnum}}{{/isEnum}}{{^isEnum}}{{#oneOf}}{{#-first}}{{>modelOneOf}}{{/-first}}{{/oneOf}}{{#anyOf}}{{#-first}}{{>modelAnyOf}}{{/-first}}{{/anyOf}}{{^oneOf}}{{^anyOf}}{{>modelGeneric}}{{/anyOf}}{{/oneOf}}{{/isEnum}}
+{{/vendorExtensions.x-pdf-partial-class}}
+{{/model}}
+{{/models}}
+}

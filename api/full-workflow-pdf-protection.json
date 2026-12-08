@@ -1,0 +1,1034 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SigniFlow FullWorkflow PDF protection contract",
+    "version": "2026.12.07",
+    "description": "Legacy baseline: SigniFlow.Connect 2026.6.1.1, repository commit 971b6bbe52d8479791c7dcf11a2d3e73715583f8. Wire members and enum values were verified from its DataContract metadata. Optional PDF configuration and applied-state/warning additions are maintained here."
+  },
+  "paths": {
+    "/FullWorkflow": {
+      "post": {
+        "operationId": "PostFullWorkflow",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FullWorkflowRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Workflow result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FullWorkflowResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccessLevelField": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ],
+        "x-enum-varnames": [
+          "Viewer",
+          "Contributor",
+          "Owner"
+        ]
+      },
+      "ActionField": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ],
+        "x-enum-varnames": [
+          "SignDocument",
+          "ViewDocument",
+          "ApproveDocument"
+        ]
+      },
+      "AdhocPreloadedFaceToFaceUsersField": {
+        "type": "object",
+        "properties": {
+          "CountryIDField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "IDTypeField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "IdentificationNumberField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SignerEmailField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SignerFirstNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SignerLastNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SignerMobileField": {
+            "type": "string",
+            "nullable": true
+          },
+          "RequireOtpField": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AutoExpire": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1"
+        ],
+        "x-enum-varnames": [
+          "No",
+          "Yes"
+        ]
+      },
+      "AutoRemind": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1"
+        ],
+        "x-enum-varnames": [
+          "No",
+          "Yes"
+        ]
+      },
+      "CustomDateField": {
+        "type": "object",
+        "properties": {
+          "CustomFormatValueField": {
+            "$ref": "#/components/schemas/CustomDateFieldValues"
+          },
+          "CustomSplitterField": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CustomDateFieldValues": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "x-enum-varnames": [
+          "DAY_OF_MONTH_NO_LEAD_0",
+          "DAY_OF_MONTH_TWO_DIGIT",
+          "DAY_NAME_SHORT",
+          "DAY_NAME_LONG",
+          "MONTH_OF_YEAR_NO_LEAD_0",
+          "MONTH_OF_YEAR_TWO_DIGIT",
+          "MONTH_NAME_SHORT",
+          "MONTH_NAME_LONG",
+          "YEAR_TWO_DIGIT",
+          "YEAR_FOUR_DIGIT",
+          "UNIX_TIMESTAMP",
+          "WINDOWS_TICKS"
+        ]
+      },
+      "DateFieldFormat": {
+        "type": "string",
+        "enum": [
+          "CUSTOM",
+          "COOKIE",
+          "ISO_8601",
+          "RFC_822",
+          "RFC_850",
+          "RFC_1123"
+        ],
+        "x-enum-varnames": [
+          "CUSTOM",
+          "COOKIE",
+          "ISO_8601",
+          "RFC_822",
+          "RFC_850",
+          "RFC_1123"
+        ]
+      },
+      "DateFormatField": {
+        "type": "object",
+        "properties": {
+          "CustomDateValuesField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomDateField"
+            },
+            "nullable": true
+          },
+          "FormatField": {
+            "$ref": "#/components/schemas/DateFieldFormat"
+          }
+        }
+      },
+      "DocExtension": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "x-enum-varnames": [
+          "pdf",
+          "xls",
+          "txt",
+          "xlsx",
+          "docx",
+          "doc",
+          "xml",
+          "png",
+          "jpg",
+          "gif"
+        ]
+      },
+      "FieldType": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23"
+        ],
+        "x-enum-varnames": [
+          "Signature",
+          "NameText",
+          "DateText",
+          "EmailAddressText",
+          "ContactNumberText",
+          "PlainText",
+          "PlainTextOptional",
+          "FaceToface",
+          "Initial",
+          "CheckBox",
+          "F2FInitial",
+          "AddressText",
+          "CompanyNameText",
+          "OptionalCurrencyText",
+          "MandatoryCurrencyText",
+          "ReadOnlyText",
+          "NumericFieldOpt",
+          "NumericFieldMand",
+          "EmailInputOptional",
+          "EmailInput",
+          "CompanyStamp",
+          "DesignationText",
+          "DateMand",
+          "DateOpt"
+        ]
+      },
+      "FullWorkFlowRequestAccessField": {
+        "type": "object",
+        "properties": {
+          "AccessField": {
+            "$ref": "#/components/schemas/AccessLevelField"
+          },
+          "ReferenceIDField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ShareOptionField": {
+            "$ref": "#/components/schemas/ShareOptionField"
+          },
+          "UniqueIDField": {
+            "type": "string",
+            "nullable": true
+          },
+          "UserEmailField": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "FullWorkflowRequest": {
+        "type": "object",
+        "properties": {
+          "AutoRemindField": {
+            "$ref": "#/components/schemas/AutoRemind"
+          },
+          "AutoExpireField": {
+            "$ref": "#/components/schemas/AutoExpire"
+          },
+          "ExtensionField": {
+            "$ref": "#/components/schemas/DocExtension"
+          },
+          "PriorityField": {
+            "$ref": "#/components/schemas/Priority",
+            "nullable": true
+          },
+          "AdditionalDataField": {
+            "type": "string",
+            "nullable": true
+          },
+          "CustomMessageField": {
+            "type": "string",
+            "nullable": true
+          },
+          "DocField": {
+            "type": "string"
+          },
+          "DocNameField": {
+            "type": "string"
+          },
+          "DueDateField": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "FlattenDocumentField": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "KeepContentSecurityField": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "KeepCustomPropertiesField": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "KeepXMPMetadataField": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "PortfolioInformationField": {
+            "$ref": "#/components/schemas/FullWorkflowRequestPortfolioInformationField",
+            "nullable": true
+          },
+          "SLAField": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "SendFirstEmailField": {
+            "type": "boolean"
+          },
+          "SendWorkflowEmailsField": {
+            "type": "boolean"
+          },
+          "TokenField": {
+            "$ref": "#/components/schemas/TokenField"
+          },
+          "WorkflowUsersListField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FullWorkflowRequestWorkflowUsersListField"
+            }
+          },
+          "AdhocPreloadedFaceToFaceUsersField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdhocPreloadedFaceToFaceUsersField"
+            },
+            "nullable": true
+          },
+          "SharedKeyField": {
+            "type": "string",
+            "nullable": true
+          },
+          "UseAutoTagsField": {
+            "type": "boolean"
+          },
+          "PdfPasswordProtectionField": {
+            "$ref": "#/components/schemas/PdfPasswordProtectionOptions"
+          }
+        },
+        "required": [
+          "AutoRemindField",
+          "AutoExpireField",
+          "ExtensionField",
+          "DocField",
+          "DocNameField",
+          "SendFirstEmailField",
+          "SendWorkflowEmailsField",
+          "TokenField",
+          "WorkflowUsersListField"
+        ]
+      },
+      "FullWorkflowRequestGroupStepField": {
+        "type": "object",
+        "properties": {
+          "GroupMembersField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FullWorkflowRequestGroupStepFieldGroupMembersField"
+            }
+          },
+          "GroupNameField": {
+            "type": "string"
+          },
+          "RequiredNumberOfSignaturesField": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "required": [
+          "GroupMembersField",
+          "GroupNameField",
+          "RequiredNumberOfSignaturesField"
+        ]
+      },
+      "FullWorkflowRequestGroupStepFieldGroupMembersField": {
+        "type": "object",
+        "properties": {
+          "LanguageCodeField": {
+            "type": "string",
+            "nullable": true
+          },
+          "UserEmailField": {
+            "type": "string"
+          },
+          "UserFullNameField": {
+            "type": "string"
+          },
+          "UserMobileNumberField": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "UserEmailField",
+          "UserFullNameField",
+          "UserMobileNumberField"
+        ]
+      },
+      "FullWorkflowRequestPortfolioInformationField": {
+        "type": "object",
+        "properties": {
+          "PlaceholderInfoListField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceholderInfoField"
+            },
+            "nullable": true
+          },
+          "AccessListField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FullWorkFlowRequestAccessField"
+            },
+            "nullable": true
+          },
+          "CreatePortfolioField": {
+            "type": "boolean"
+          },
+          "LinkToPortfolioField": {
+            "type": "boolean"
+          },
+          "PortfolioIDField": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PortfolioNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SendPortfolioCompleteEmailField": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "CreatePortfolioField",
+          "LinkToPortfolioField"
+        ]
+      },
+      "FullWorkflowRequestWorkflowUserFieldsField": {
+        "type": "object",
+        "properties": {
+          "FieldTypeField": {
+            "$ref": "#/components/schemas/FieldType"
+          },
+          "CombCharacterAmountField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "DateFormatField": {
+            "$ref": "#/components/schemas/DateFormatField",
+            "nullable": true
+          },
+          "ValidationIDField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "FontFamilyField": {
+            "type": "string",
+            "nullable": true
+          },
+          "FontSizeField": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "GroupUserNumberField": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "HeightField": {
+            "type": "string"
+          },
+          "IsInvisibleField": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "PageNumberField": {
+            "type": "number",
+            "format": "double"
+          },
+          "TagNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "ValueField": {
+            "type": "string",
+            "nullable": true
+          },
+          "WidthField": {
+            "type": "string"
+          },
+          "XCoordinateField": {
+            "type": "string"
+          },
+          "XOffsetField": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "YCoordinateField": {
+            "type": "string"
+          },
+          "YOffsetField": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "NameField": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "FieldTypeField",
+          "HeightField",
+          "PageNumberField",
+          "WidthField",
+          "XCoordinateField",
+          "YCoordinateField"
+        ]
+      },
+      "FullWorkflowRequestWorkflowUsersListField": {
+        "type": "object",
+        "properties": {
+          "ActionField": {
+            "$ref": "#/components/schemas/ActionField"
+          },
+          "AllowProxyField": {
+            "$ref": "#/components/schemas/ProxyAllowedField"
+          },
+          "AutoSignField": {
+            "type": "boolean"
+          },
+          "EmailAddressField": {
+            "type": "string",
+            "nullable": true
+          },
+          "GroupStepField": {
+            "$ref": "#/components/schemas/FullWorkflowRequestGroupStepField",
+            "nullable": true
+          },
+          "LanguageCodeField": {
+            "type": "string",
+            "nullable": true
+          },
+          "LatitudeField": {
+            "type": "string"
+          },
+          "LongitudeField": {
+            "type": "string"
+          },
+          "MobileNumberField": {
+            "type": "string",
+            "nullable": true
+          },
+          "PreloadedFaceToFaceSignersField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PreloadedFaceToFaceSigners"
+            },
+            "nullable": true
+          },
+          "SignReasonField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SignerPasswordField": {
+            "type": "string",
+            "nullable": true
+          },
+          "UserFirstNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "UserFullNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "UserLastNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "WorkflowUserFieldsField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FullWorkflowRequestWorkflowUserFieldsField"
+            }
+          },
+          "NominatedSignersField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NominatedSignersField"
+            },
+            "nullable": true
+          },
+          "PhotoAtSigningField": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "required": [
+          "ActionField",
+          "AllowProxyField",
+          "AutoSignField",
+          "LatitudeField",
+          "LongitudeField",
+          "WorkflowUserFieldsField"
+        ]
+      },
+      "FullWorkflowResponse": {
+        "type": "object",
+        "properties": {
+          "DocField": {
+            "type": "string",
+            "nullable": true
+          },
+          "DocIDField": {
+            "type": "number",
+            "format": "double"
+          },
+          "PortfolioIDField": {
+            "type": "number",
+            "format": "double"
+          },
+          "ResultField": {
+            "type": "string"
+          },
+          "StatusField": {
+            "type": "string",
+            "nullable": true
+          },
+          "PdfProtectionStateField": {
+            "$ref": "#/components/schemas/PdfProtectionAppliedState"
+          },
+          "WarningsField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PdfProtectionWarning"
+            }
+          }
+        },
+        "required": [
+          "DocIDField",
+          "ResultField"
+        ]
+      },
+      "IDType": {
+        "type": "string",
+        "enum": [
+          "NationalID",
+          "Passport"
+        ],
+        "x-enum-varnames": [
+          "NationalID",
+          "Passport"
+        ]
+      },
+      "NominatedSignersField": {
+        "type": "object",
+        "properties": {
+          "FieldsListField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserField"
+            },
+            "nullable": true
+          },
+          "PhotoAtSigningField": {
+            "$ref": "#/components/schemas/PhotoAtSigning",
+            "nullable": true
+          },
+          "SendCompletedEmailField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SignerNicknameField": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PdfPasswordProtectionOptions": {
+        "type": "object",
+        "properties": {
+          "Password": {
+            "type": "string",
+            "format": "password",
+            "nullable": true,
+            "writeOnly": true
+          },
+          "Hint": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2000
+          }
+        }
+      },
+      "PdfProtectionAppliedState": {
+        "type": "object",
+        "required": [
+          "MasterPasswordApplied",
+          "UserPasswordApplied"
+        ],
+        "properties": {
+          "MasterPasswordApplied": {
+            "type": "boolean"
+          },
+          "UserPasswordApplied": {
+            "type": "boolean"
+          },
+          "Hint": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PdfProtectionWarning": {
+        "type": "object",
+        "required": [
+          "Code",
+          "Message"
+        ],
+        "properties": {
+          "Code": {
+            "type": "string"
+          },
+          "Message": {
+            "type": "string"
+          }
+        }
+      },
+      "PhotoAtSigning": {
+        "type": "string",
+        "enum": [
+          "CaptureSingleImage",
+          "CaptureMultipleImages",
+          "CaptureSingleImageWith3DLiveness",
+          "CaptureMultipleImagesWith3DLiveness"
+        ],
+        "x-enum-varnames": [
+          "CaptureSingleImage",
+          "CaptureMultipleImages",
+          "CaptureSingleImageWith3DLiveness",
+          "CaptureMultipleImagesWith3DLiveness"
+        ]
+      },
+      "PlaceholderInfoField": {
+        "type": "object",
+        "properties": {
+          "AccessListField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FullWorkFlowRequestAccessField"
+            },
+            "nullable": true
+          },
+          "AllowMultipleField": {
+            "type": "boolean"
+          },
+          "DocumentNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "ForceUploadField": {
+            "type": "boolean"
+          },
+          "PlaceholderGroupIDField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SendNotificationField": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PreloadedFaceToFaceSigners": {
+        "type": "object",
+        "properties": {
+          "CountryIDField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "FieldsListField": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserField"
+            },
+            "nullable": true
+          },
+          "IDTypeField": {
+            "$ref": "#/components/schemas/IDType"
+          },
+          "IdentificationNumberField": {
+            "type": "string",
+            "nullable": true
+          },
+          "PhotoAtSigningField": {
+            "$ref": "#/components/schemas/PhotoAtSigning",
+            "nullable": true
+          },
+          "SendCompletedEmailField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SendOTPField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SignerEmailField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SignerFirstNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SignerLastNameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "SignerMobileField": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "Priority": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ],
+        "x-enum-varnames": [
+          "Low",
+          "Normal",
+          "High"
+        ]
+      },
+      "ProxyAllowedField": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1"
+        ],
+        "x-enum-varnames": [
+          "No",
+          "Yes"
+        ]
+      },
+      "ShareOptionField": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "x-enum-varnames": [
+          "Business",
+          "Department",
+          "Team",
+          "User"
+        ]
+      },
+      "TokenField": {
+        "type": "object",
+        "properties": {
+          "TokenExpiryField": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "TokenField": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "TokenExpiryField",
+          "TokenField"
+        ]
+      },
+      "UserField": {
+        "type": "object",
+        "properties": {
+          "DateFormatField": {
+            "$ref": "#/components/schemas/DateFormatField",
+            "nullable": true
+          },
+          "DocFieldTypeField": {
+            "$ref": "#/components/schemas/FieldType"
+          },
+          "FontFamilyField": {
+            "type": "string",
+            "nullable": true
+          },
+          "FontSizeField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "HeightField": {
+            "type": "string",
+            "nullable": true
+          },
+          "WidthField": {
+            "type": "string",
+            "nullable": true
+          },
+          "XCoordinateField": {
+            "type": "string",
+            "nullable": true
+          },
+          "XOffsetField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "YCoordinateField": {
+            "type": "string",
+            "nullable": true
+          },
+          "YOffsetField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "PageNumberField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "NameField": {
+            "type": "string",
+            "nullable": true
+          },
+          "ValidationIDField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "CombCharacterAmountField": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ValueField": {
+            "type": "string",
+            "nullable": true
+          },
+          "IsInvisibleField": {
+            "type": "boolean"
+          }
+        }
+      },
+      "FullWorkflowRequestPdfProtection": {
+        "properties": {
+          "PdfPasswordProtectionField": {
+            "$ref": "#/components/schemas/PdfPasswordProtectionOptions"
+          }
+        },
+        "type": "object",
+        "x-pdf-partial-class": "FullWorkflowRequest"
+      },
+      "FullWorkflowResponsePdfProtection": {
+        "properties": {
+          "PdfProtectionStateField": {
+            "$ref": "#/components/schemas/PdfProtectionAppliedState"
+          },
+          "WarningsField": {
+            "items": {
+              "$ref": "#/components/schemas/PdfProtectionWarning"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-pdf-partial-class": "FullWorkflowResponse"
+      }
+    }
+  }
+}
