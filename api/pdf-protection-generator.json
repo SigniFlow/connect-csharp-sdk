@@ -1,0 +1,10 @@
+{
+  "packageName": "SigniFlow.Connect",
+  "targetFramework": "netstandard2.1",
+  "library": "httpclient",
+  "optionalEmitDefaultValues": true,
+  "nullableReferenceTypes": false,
+  "useDateTimeOffset": false,
+  "validatable": true,
+  "hideGenerationTimestamp": true
+}
