@@ -209,6 +209,18 @@ namespace SigniFlow.Connect.Model
         public int? PhotoAtSigningField { get; set; }
 
         /// <summary>
+        /// Requires this signer to use a personal digital certificate.
+        /// </summary>
+        [DataMember(Name = "EnforcePersonalCertificateField", EmitDefaultValue = false)]
+        public bool? EnforcePersonalCertificateField { get; set; }
+
+        /// <summary>
+        /// Selects the required certificate type and enables enforcement for this signer.
+        /// </summary>
+        [DataMember(Name = "PersonalCertificateTypeField", EmitDefaultValue = false)]
+        public string PersonalCertificateTypeField { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -219,6 +231,8 @@ namespace SigniFlow.Connect.Model
             sb.Append("  ActionField: ").Append(ActionField).Append("\n");
             sb.Append("  AllowProxyField: ").Append(AllowProxyField).Append("\n");
             sb.Append("  AutoSignField: ").Append(AutoSignField).Append("\n");
+            sb.Append("  EnforcePersonalCertificateField: ").Append(EnforcePersonalCertificateField).Append("\n");
+            sb.Append("  PersonalCertificateTypeField: ").Append(PersonalCertificateTypeField).Append("\n");
             sb.Append("  EmailAddressField: ").Append(EmailAddressField).Append("\n");
             sb.Append("  GroupStepField: ").Append(GroupStepField).Append("\n");
             sb.Append("  LanguageCodeField: ").Append(LanguageCodeField).Append("\n");
@@ -278,6 +292,8 @@ namespace SigniFlow.Connect.Model
                     this.AutoSignField == input.AutoSignField ||
                     this.AutoSignField.Equals(input.AutoSignField)
                 ) && 
+                this.EnforcePersonalCertificateField == input.EnforcePersonalCertificateField &&
+                string.Equals(this.PersonalCertificateTypeField, input.PersonalCertificateTypeField, StringComparison.Ordinal) &&
                 (
                     this.EmailAddressField == input.EmailAddressField ||
                     (this.EmailAddressField != null &&
@@ -359,6 +375,9 @@ namespace SigniFlow.Connect.Model
                 hashCode = hashCode * 59 + this.ActionField.GetHashCode();
                 hashCode = hashCode * 59 + this.AllowProxyField.GetHashCode();
                 hashCode = hashCode * 59 + this.AutoSignField.GetHashCode();
+                hashCode = hashCode * 59 + this.EnforcePersonalCertificateField.GetHashCode();
+                if (this.PersonalCertificateTypeField != null)
+                    hashCode = hashCode * 59 + this.PersonalCertificateTypeField.GetHashCode();
                 if (this.EmailAddressField != null)
                     hashCode = hashCode * 59 + this.EmailAddressField.GetHashCode();
                 if (this.GroupStepField != null)
